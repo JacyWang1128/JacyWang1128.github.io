@@ -296,7 +296,7 @@ a {
 .hero-title {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   margin-bottom: 18px;
 }
 
@@ -304,7 +304,8 @@ a {
   font-size: clamp(36px, 5vw, 54px);
   font-weight: 800;
   letter-spacing: -0.04em;
-  line-height: 1.05;
+  line-height: 1.22;
+  padding-bottom: 0.08em;
   background: linear-gradient(135deg, #ffffff 35%, #94a3b8 100%);
   -webkit-background-clip: text;
   background-clip: text;
