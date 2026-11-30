@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JacyWang — Systems, Web Games &amp; Experiments</title>
+  <meta name="description" content="JacyWang 的极客风个人主页：开源项目、零依赖网页街机《零用钱大作战》入口、全服实时排行榜与访客留言通道。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090B10'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%2338BDF8' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='26' font-weight='700' fill='%2338BDF8' font-family='monospace'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+  <!-- 顶部极简工程导航栏 -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="prompt-brand" href="#top">
+        <span class="prompt-user">jacywang</span><span class="prompt-sep">@</span><span class="prompt-host">github</span><span class="prompt-path">:~$</span>
+        <span class="cursor-block" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#projects"><span>01</span>Projects</a>
+        <a href="#leaderboard"><span>02</span>Leaderboard</a>
+        <a href="#guestbook"><span>03</span>Transmission</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="btn-subtle" href="https://github.com/JacyWang1128" target="_blank" rel="noopener" data-track-type="external_link" data-track-target="github_profile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.16c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="btn-accent" href="https://jacywang1128.github.io/CoinCombat/" data-track-type="cta_click" data-track-target="play_coincombat_nav">
+          <span>Launch CoinCombat</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO：工程名片 + 可真实输入命令的交互终端 -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="sys-status">
+            <span class="status-dot" id="liveDot"></span>
+            <span class="mono" id="liveBannerText">ONLINE · 独立开发与互动实验</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-name">JacyWang</span>
+            <span class="title-sub">Build clean systems.<br />Ship playable ideas.</span>
+          </h1>
+
+          <p class="hero-desc">
+            独立开发者 &amp; 工程极客。偏爱零冗余依赖、低延迟交互与开箱即用的网页应用。
+            当前在线主推自研纯前端街机作品 <strong>《零用钱大作战 · CoinCombat》</strong>——基于原生 Canvas 与 Web Audio 构建，打开即玩，战绩实时冲榜。
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn-accent btn-lg" href="https://jacywang1128.github.io/CoinCombat/" data-track-type="cta_click" data-track-target="play_coincombat_hero">
+              <span>▶ 启动《零用钱大作战》</span>
+            </a>
+            <a class="btn-outline btn-lg" href="#leaderboard">
+              <span>查看全服实时榜</span>
+            </a>
+            <a class="btn-ghost btn-lg" href="https://github.com/JacyWang1128/CoinCombat" target="_blank" rel="noopener" data-track-type="external_link" data-track-target="coincombat_repo">
+              <span>Source Code ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 右侧标志性组件：真实可交互的极客终端 -->
+        <aside class="terminal-window" aria-label="交互式极客终端">
+          <div class="term-chrome">
+            <div class="term-dots" aria-hidden="true">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="term-title mono">jacywang@home — zsh — 80×24</div>
+            <div class="term-tag mono">SHELL</div>
+          </div>
+
+          <div class="term-body mono" id="termOutput" role="log" aria-live="polite"></div>
+
+          <form class="term-input-row mono" id="termForm" autocomplete="off">
+            <span class="term-prompt">$</span>
+            <input type="text" id="termInput" placeholder="输入命令，例如 help / about / rank / play" aria-label="终端命令输入" />
+          </form>
+
+          <div class="term-shortcuts mono">
+            <span>quick_run:</span>
+            <button type="button" class="cmd-chip" data-cmd="play">play</button>
+            <button type="button" class="cmd-chip" data-cmd="rank">rank</button>
+            <button type="button" class="cmd-chip" data-cmd="about">about</button>
+            <button type="button" class="cmd-chip" data-cmd="help">help</button>
+            <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01. 主推作品 -->
+    <section class="band" id="projects">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <div class="sec-kicker mono">// 01. FEATURED_PROJECT</div>
+            <h2>主推作品</h2>
+          </div>
+          <p class="sec-note">拒绝臃肿框架堆砌，坚持小体积、高帧率与清晰边界。</p>
+        </div>
+
+        <!-- 主推旗舰卡片：CoinCombat -->
+        <article class="flagship-card">
+          <div class="flagship-main">
+            <div class="badge-row mono">
+              <span class="badge online">PRODUCTION · LIVE</span>
+              <span class="badge">ES6 CANVAS</span>
+              <span class="badge">WEB AUDIO API</span>
+              <span class="badge">CLOUD SYNC</span>
+            </div>
+            <h3>CoinCombat · 零用钱大作战（萌趣重置版）</h3>
+            <p class="flagship-desc">
+              完整复刻经典 7×12 悬挂式硬币消除对战规则（1/5/10/50/100/500 六级进阶合成 + ER/RU/FZ 道具球），实现消除动画期间不锁操作、DAS/ARR 零延迟键盘响应与攻防抵消机制；支持免登录云端同步码、5 维度全服实时榜与玩家建议反馈。
+            </p>
+            <div class="flagship-actions">
+              <a class="btn-accent" href="https://jacywang1128.github.io/CoinCombat/" data-track-type="cta_click" data-track-target="play_coincombat_card">
+                <span>立即在线开玩 →</span>
+              </a>
+              <a class="btn-outline" href="https://github.com/JacyWang1128/CoinCombat" target="_blank" rel="noopener" data-track-type="external_link" data-track-target="coincombat_card_repo">
+                <span>GitHub Repository ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flagship-specs mono">
+            <div class="spec-row">
+              <span>ENGINE</span>
+              <strong>Native High-DPI Canvas (60 FPS)</strong>
+            </div>
+            <div class="spec-row">
+              <span>AUDIO</span>
+              <strong>Zero-Asset Procedural Web Audio</strong>
+            </div>
+            <div class="spec-row">
+              <span>OPPONENT</span>
+              <strong>5-Tier Lookahead Tactical AI</strong>
+            </div>
+            <div class="spec-row">
+              <span>SYNC</span>
+              <strong>Cloud Leaderboard &amp; Sync Code</strong>
+            </div>
+            <div class="spec-row">
+              <span>BUNDLE</span>
+              <strong>0 KB Framework / Zero Build Step</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. 全服实时排行榜 -->
+    <section class="band" id="leaderboard">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <div class="sec-kicker mono">// 02. LIVE_LEADERBOARD</div>
+            <h2>《零用钱大作战》全服实时排行</h2>
+          </div>
+          <div class="lb-toolbar">
+            <div class="seg-tabs mono" id="homeLbTabs" role="tablist" aria-label="排行榜维度">
+              <button type="button" class="seg-tab active" data-cat="overall">OVERALL</button>
+              <button type="button" class="seg-tab" data-cat="endless">ENDLESS</button>
+              <button type="button" class="seg-tab" data-cat="combo">COMBO</button>
+              <button type="button" class="seg-tab" data-cat="arcade">ARCADE</button>
+              <button type="button" class="seg-tab" data-cat="wins">WINS</button>
+            </div>
+            <button type="button" class="btn-subtle mono" id="btnRefreshHomeLb">↻ 刷新</button>
+          </div>
+        </div>
+
+        <div class="console-panel">
+          <div class="panel-bar mono">
+            <span id="homeLbStatus">正在加载全服排行...</span>
+            <span class="panel-hint">REALTIME RANKING</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr class="mono">
+                  <th>#</th>
+                  <th>PLAYER</th>
+                  <th>CHARACTER</th>
+                  <th id="homeLbCol1">SCORE</th>
+                  <th id="homeLbCol2">MAX_COMBO</th>
+                </tr>
+              </thead>
+              <tbody id="homeLbBody"></tbody>
+            </table>
+          </div>
+
+          <div class="panel-footer">
+            <span class="mono footer-note">免登录即玩即上榜 · 游戏内提供跨设备云端同步码</span>
+            <a class="btn-accent" href="https://jacywang1128.github.io/CoinCombat/" data-track-type="cta_click" data-track-target="play_coincombat_leaderboard">
+              <span>挑战全服榜单 →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. 访客留言墙 & 私密合作通道 -->
+    <section class="band" id="guestbook">
+      <div class="container">
+        <div class="sec-header">
+          <div>
+            <div class="sec-kicker mono">// 03. GUESTBOOK_AND_DM</div>
+            <h2>访客留言流 &amp; 合作直连</h2>
+          </div>
+          <div class="counter-pill mono">
+            MESSAGES: <strong id="statMessageCount">0</strong>
+          </div>
+        </div>
+
+        <div class="transmission-grid">
+          <!-- 发送面板 -->
+          <form class="console-panel form-panel" id="guestbookForm">
+            <div class="panel-bar mono">
+              <span>NEW_MESSAGE</span>
+              <span class="panel-hint">PUBLIC / PRIVATE</span>
+            </div>
+
+            <div class="form-inner">
+              <div class="field-row">
+                <div class="field">
+                  <label class="mono" for="gbAuthor">HANDLE / 称呼 *</label>
+                  <input type="text" id="gbAuthor" maxlength="30" required placeholder="your_name" />
+                </div>
+                <div class="field">
+                  <label class="mono" for="gbTag">TOPIC / 主题</label>
+                  <select id="gbTag">
+                    <option value="greeting">GREETING · 打个招呼</option>
+                    <option value="game">GAME · 零用钱大作战</option>
+                    <option value="collab">COLLAB · 合作与技术交流</option>
+                    <option value="idea">IDEA · 建议与想法</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="mono" for="gbMessage">MESSAGE / 正文（2-600 字）*</label>
+                <textarea id="gbMessage" rows="4" maxlength="600" required placeholder="分享最高连击、提交建议，或留下合作需求..."></textarea>
+              </div>
+
+              <div class="field">
+                <label class="mono" for="gbContact">CONTACT / 联系方式（选填，仅作者可见，绝不公开展示）</label>
+                <input type="text" id="gbContact" maxlength="120" placeholder="email / github / wechat" />
+              </div>
+
+              <label class="switch-row">
+                <input type="checkbox" id="gbIsPublic" checked />
+                <span>公开展示在右侧留言墙（取消勾选则作为<strong>仅作者可见的私密联系</strong>发送）</span>
+              </label>
+
+              <div class="status-box hidden mono" id="gbNotice" role="status"></div>
+
+              <button type="submit" class="btn-accent btn-full mono" id="btnSubmitGb">发送公开留言 →</button>
+            </div>
+          </form>
+
+          <!-- 留言流 -->
+          <div class="console-panel wall-panel">
+            <div class="panel-bar mono">
+              <span id="gbWallStatus">正在读取公开留言...</span>
+              <button type="button" class="inline-refresh mono" id="btnRefreshGb">↻ 刷新</button>
+            </div>
+            <div class="log-stream" id="gbWallList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner mono">
+        <div>© 2026 JacyWang1128 · Hosted on GitHub Pages</div>
+        <div class="footer-links">
+          <a href="https://jacywang1128.github.io/CoinCombat/" data-track-type="cta_click" data-track-target="play_coincombat_footer">CoinCombat</a>
+          <a href="https://github.com/JacyWang1128" target="_blank" rel="noopener" data-track-type="external_link" data-track-target="github_footer">GitHub</a>
+          <a href="#top">↑ top</a>
+        </div>
+      </div>
+
+      <!-- 底部开源声明 -->
+      <div class="oss-notice">
+        <span class="oss-label mono">// OPEN_SOURCE_NOTICE</span>
+        <p class="oss-text">
+          本个人主页（<a href="https://github.com/JacyWang1128/JacyWang1128.github.io" target="_blank" rel="noopener" data-track-type="external_link" data-track-target="home_repo_oss">JacyWang1128.github.io</a>）与主推游戏
+          <a href="https://github.com/JacyWang1128/CoinCombat" target="_blank" rel="noopener" data-track-type="external_link" data-track-target="coincombat_repo_oss">CoinCombat（零用钱大作战）</a>
+          均基于 <strong>MIT License</strong> 开源发布于 GitHub。欢迎学习参考、Fork 与提交 Issue / PR；二次分发� License</strong> 开源发布于 GitHub。欢迎学习参考、Fork 与提交 Issue / PR；二次分发或部署请保留原作者署名与开源仓库链接。页面视觉、角色立绘与程序化音效均为原创实现，无第三方版权素材。
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/supabase-home.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
